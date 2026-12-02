@@ -1,0 +1,290 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Where to Next?</title>
+
+    <style>
+        body {
+            background-color: #eaece5;
+            font-family: Georgia, serif;
+            color: #293d35;
+            margin: 0;
+            padding: 30px 15px;
+        }
+
+        .container {
+            max-width: 600px;
+            margin: auto;
+            background-color: white;
+            padding: 35px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px #00000015;
+        }
+
+        h1 {
+            text-align: center;
+            font-size: 42px;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #64756b;
+            margin-bottom: 30px;
+        }
+
+        label {
+            display: block;
+            margin-top: 20px;
+            font-weight: bold;
+        }
+
+        select {
+            width: 100%;
+            padding: 12px;
+            margin-top: 8px;
+            border: 1px solid #b8c5bc;
+            border-radius: 6px;
+            background-color: #f7f8f5;
+            font-size: 16px;
+        }
+
+        button {
+            width: 100%;
+            padding: 15px;
+            margin-top: 25px;
+            background-color: #355b4b;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 17px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #244438;
+        }
+
+        #result {
+            display: none;
+            margin-top: 25px;
+            padding: 25px;
+            background-color: #edf2eb;
+            border-radius: 10px;
+            line-height: 1.6;
+        }
+
+        a {
+            color: #355b4b;
+        }
+
+        .navigation {
+            text-align: center;
+            margin-top: 25px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Where to Next?</h1>
+
+    <p class="subtitle">
+        Your next adventure starts here.
+    </p>
+
+    <label for="budget">What's your budget?</label>
+    <select id="budget">
+        <option>Any</option>
+        <option>Budget</option>
+        <option>Moderate</option>
+        <option>Luxury</option>
+    </select>
+
+    <label for="climate">Preferred climate</label>
+    <select id="climate">
+        <option>Any</option>
+        <option>Warm</option>
+        <option>Mild</option>
+        <option>Cold</option>
+    </select>
+
+    <label for="activity">Vacation style</label>
+    <select id="activity">
+        <option>Any</option>
+        <option>Relaxation</option>
+        <option>Adventure</option>
+        <option>Culture</option>
+    </select>
+
+    <label for="region">Preferred region</label>
+    <select id="region">
+        <option>Any</option>
+        <option>Europe</option>
+        <option>Asia</option>
+        <option>North America</option>
+        <option>South America</option>
+    </select>
+
+    <button onclick="generateDestination()">
+        Find My Destination
+    </button>
+
+    <div id="result"></div>
+
+    <div class="navigation">
+        <a href="scratch.html">Back to Travel Page</a>
+    </div>
+
+</div>
+
+<script>
+
+const destinations = [
+    {
+        name: "Algarve, Portugal",
+        budget: "Moderate",
+        climate: "Warm",
+        activity: "Relaxation",
+        region: "Europe",
+        description: "Explore coastal caves, golden beaches, and seaside villages."
+    },
+    {
+        name: "Kyoto, Japan",
+        budget: "Moderate",
+        climate: "Mild",
+        activity: "Culture",
+        region: "Asia",
+        description: "Discover historic temples, traditional gardens, and local cuisine."
+    },
+    {
+        name: "Banff, Canada",
+        budget: "Luxury",
+        climate: "Cold",
+        activity: "Adventure",
+        region: "North America",
+        description: "Hike through the Rocky Mountains and visit turquoise alpine lakes."
+    },
+    {
+        name: "Bali, Indonesia",
+        budget: "Budget",
+        climate: "Warm",
+        activity: "Relaxation",
+        region: "Asia",
+        description: "Enjoy tropical beaches, rice terraces, and peaceful retreats."
+    },
+    {
+        name: "Interlaken, Switzerland",
+        budget: "Luxury",
+        climate: "Mild",
+        activity: "Adventure",
+        region: "Europe",
+        description: "Experience mountain excursions, paragliding, and scenic train rides."
+    },
+    {
+        name: "Oaxaca, Mexico",
+        budget: "Budget",
+        climate: "Warm",
+        activity: "Culture",
+        region: "North America",
+        description: "Explore colorful markets, regional cuisine, and historic architecture."
+    },
+    {
+        name: "Reykjavik, Iceland",
+        budget: "Luxury",
+        climate: "Cold",
+        activity: "Adventure",
+        region: "Europe",
+        description: "Discover waterfalls, geothermal pools, and volcanic landscapes."
+    },
+    {
+        name: "Cusco, Peru",
+        budget: "Budget",
+        climate: "Mild",
+        activity: "Culture",
+        region: "South America",
+        description: "Explore Andean history, traditional markets, and archaeological sites."
+    },
+    {
+        name: "Cartagena, Colombia",
+        budget: "Moderate",
+        climate: "Warm",
+        activity: "Relaxation",
+        region: "South America",
+        description: "Enjoy Caribbean beaches and colorful historic streets."
+    },
+    {
+        name: "Chiang Mai, Thailand",
+        budget: "Budget",
+        climate: "Warm",
+        activity: "Adventure",
+        region: "Asia",
+        description: "Explore mountain trails, temples, and night markets."
+    }
+];
+
+function generateDestination() {
+
+    const preferences = {
+        budget: document.getElementById("budget").value,
+        climate: document.getElementById("climate").value,
+        activity: document.getElementById("activity").value,
+        region: document.getElementById("region").value
+    };
+
+    let highestScore = -1;
+    let matches = [];
+
+    destinations.forEach(destination => {
+
+        let score = 0;
+
+        for (let key in preferences) {
+            if (preferences[key] === destination[key]) {
+                score++;
+            }
+        }
+
+        if (score > highestScore) {
+            highestScore = score;
+            matches = [destination];
+        } else if (score === highestScore) {
+            matches.push(destination);
+        }
+    });
+
+    const chosen = matches[
+        Math.floor(Math.random() * matches.length)
+    ];
+
+    const searchURL = "https://www.google.com/search?q="
+        + encodeURIComponent(chosen.name + " travel guide");
+
+    const result = document.getElementById("result");
+
+    result.style.display = "block";
+
+    result.innerHTML = `
+        <h2>Your Destination: ${chosen.name}</h2>
+        <p>${chosen.description}</p>
+        <p><strong>Budget:</strong> ${chosen.budget}</p>
+        <p><strong>Climate:</strong> ${chosen.climate}</p>
+        <p><strong>Travel Style:</strong> ${chosen.activity}</p>
+        <p><strong>Region:</strong> ${chosen.region}</p>
+        <p><small>Best available match from our destinations.
+        Budget and climate categories are general estimates.</small></p>
+        <a href="${searchURL}" target="_blank" rel="noopener noreferrer">
+            Explore this destination
+        </a>
+    `;
+}
+
+</script>
+
+</body>
+</html>
